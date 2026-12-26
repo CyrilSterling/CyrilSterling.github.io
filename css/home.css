@@ -120,6 +120,14 @@ nav a:hover { text-decoration: underline; }
     letter-spacing: .1em;
 }
 
+.affiliation {
+    margin-top: .3rem;
+    font-size: .875rem;
+}
+
+.affiliation a { color: var(--muted); }
+.affiliation a:hover { color: var(--accent); }
+
 .intro-body > p { max-width: 59ch; }
 .intro-body > p + p { margin-top: .75rem; }
 
@@ -197,6 +205,7 @@ nav a:hover { text-decoration: underline; }
 }
 
 .work h3 + .credit { margin-top: .28rem; }
+.work .credit time { white-space: nowrap; }
 
 .work-body > p:not(.credit) {
     max-width: 69ch;

@@ -52,7 +52,10 @@
     <main id="main" class="wrap" tabindex="-1">
         <section class="intro" id="about" aria-labelledby="name">
             <img class="portrait" src="assets/imgs/portrait.webp" width="480" height="480" fetchpriority="high" alt="Boqiang Zhang by the water">
-            <h1 id="name">Boqiang (Cyril) Zhang <span lang="zh-Hans">张博强</span></h1>
+            <div>
+                <h1 id="name">Boqiang (Cyril) Zhang <span lang="zh-Hans">张博强</span></h1>
+                <p class="affiliation"><a href="https://x2robot.com/en">X Square Robot</a></p>
+            </div>
             <div class="intro-body">
                 <p>Hi, I’m Cyril. I study how AI models understand images and video. I started out working on how to read text in everyday photos. These days, I’m interested in how models follow a scene as it changes and predict what might happen next.</p>
                 <p>I earned my master’s degree at USTC, where I worked with <a href="https://faculty.ustc.edu.cn/xiehongtao/en/">Prof. Hongtao Xie</a>.</p>
@@ -70,11 +73,35 @@
                 <a href="#publications">Other publications <span aria-hidden="true">↓</span></a>
             </div>
             <div class="work-list">
+                <article class="work" id="wall-oss">
+                    <img class="work-image" src="assets/imgs/wall-oss-preview.webp" width="840" height="473" loading="lazy" decoding="async" alt="Manipulation demonstrations from the WALL-OSS-1.0 technical release">
+                    <div class="work-body">
+                        <h3>WALL-OSS-1.0</h3>
+                        <p class="credit">Core contributor (as Cyril Zhang) · <span class="keep-together">X Square Robot</span> · <time datetime="2026-11-23">Nov 2026</time></p>
+                        <p>A model for following open-ended instructions on real robots. In the team’s tests, it completed 55.1% of 312 distinct tasks without task-specific fine-tuning.</p>
+                        <ul class="resources" aria-label="WALL-OSS-1.0 resources">
+                            <li><a href="https://x2robot.com/blogs/wall-oss-1-en/">Technical release</a></li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="work" id="wall-ss">
+                    <img class="work-image" src="assets/imgs/wall-ss-preview.webp" width="840" height="473" loading="lazy" decoding="async" alt="WALL-SS architecture and simulated robot rollouts from the paper">
+                    <div class="work-body">
+                        <h3>WALL-SS</h3>
+                        <p class="credit">Core contributor (as Cyril Zhang) · <span class="keep-together">X Square Robot</span> · arXiv · <time datetime="2026-08-26">Aug 2026</time></p>
+                        <p>Predicts how a scene changes over a sequence of robot actions, making it possible to simulate longer tasks.</p>
+                        <ul class="resources" aria-label="WALL-SS resources">
+                            <li><a href="https://arxiv.org/abs/2608.26239" aria-label="Paper: WALL-SS: Scaling Long-horizon World Models via Next-Scale Autoregression">Paper</a></li>
+                            <li><a href="https://arxiv.org/pdf/2608.26239#page=23">Contributor credits</a></li>
+                            <li><a href="https://x2robot.com/en/pages/ss">Project</a></li>
+                        </ul>
+                    </div>
+                </article>
                 <article class="work" id="penguin-vl">
                     <img class="work-image" src="assets/imgs/penguinvl-preview.webp" width="478" height="500" loading="lazy" decoding="async" alt="Penguin-VL architecture and benchmark results">
                     <div class="work-body">
                         <h3>Penguin-VL</h3>
-                        <p class="credit">First author and core contributor · arXiv 2026</p>
+                        <p class="credit">First author and core contributor · arXiv · <time datetime="2026-03-06">Mar 2026</time></p>
                         <p>Starts with a language model to build a vision encoder for compact models that understand images and video.</p>
                         <ul class="resources" aria-label="Penguin-VL resources">
                             <li><a href="https://arxiv.org/abs/2603.06569">Paper</a></li>
@@ -96,7 +123,7 @@
                     <img class="work-image" src="assets/imgs/videollama3-preview.webp" width="657" height="500" loading="lazy" decoding="async" alt="VideoLLaMA 3 architecture and benchmark results">
                     <div class="work-body">
                         <h3>VideoLLaMA 3</h3>
-                        <p class="credit">Co-first author · arXiv 2025</p>
+                        <p class="credit">Co-first author · arXiv · <time datetime="2025-01-22">Jan 2025</time></p>
                         <p>Uses carefully curated image-text pairs to improve how the model understands both images and video.</p>
                         <ul class="resources" aria-label="VideoLLaMA 3 resources">
                             <li><a href="https://arxiv.org/abs/2501.13106">Paper</a></li>
@@ -110,30 +137,6 @@
                             <p>VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding</p>
                             <p><strong>Boqiang Zhang</strong>, Kehan Li, Zesen Cheng, Zhiqiang Hu, Yuqian Yuan, Guanzheng Chen, Sicong Leng, Yuming Jiang, Hang Zhang, Xin Li, Peng Jin, Wenqi Zhang, Fan Wang, Lidong Bing, Deli Zhao</p>
                         </details>
-                    </div>
-                </article>
-                <article class="work" id="wall-ss">
-                    <img class="work-image" src="assets/imgs/wall-ss-preview.webp" width="840" height="473" loading="lazy" decoding="async" alt="WALL-SS architecture and simulated robot rollouts from the paper">
-                    <div class="work-body">
-                        <h3>WALL-SS</h3>
-                        <p class="credit">Core contributor (as Cyril Zhang) · <span class="keep-together">X Square Robot</span> · arXiv 2026</p>
-                        <p>Predicts how a scene changes over a sequence of robot actions, making it possible to simulate longer tasks.</p>
-                        <ul class="resources" aria-label="WALL-SS resources">
-                            <li><a href="https://arxiv.org/abs/2608.26239" aria-label="Paper: WALL-SS: Scaling Long-horizon World Models via Next-Scale Autoregression">Paper</a></li>
-                            <li><a href="https://arxiv.org/pdf/2608.26239#page=23">Contributor credits</a></li>
-                            <li><a href="https://x2robot.com/en/pages/ss">Project</a></li>
-                        </ul>
-                    </div>
-                </article>
-                <article class="work" id="wall-oss">
-                    <img class="work-image" src="assets/imgs/wall-oss-preview.webp" width="840" height="473" loading="lazy" decoding="async" alt="Manipulation demonstrations from the WALL-OSS-1.0 technical release">
-                    <div class="work-body">
-                        <h3>WALL-OSS-1.0</h3>
-                        <p class="credit">Core contributor (as Cyril Zhang) · <span class="keep-together">X Square Robot</span> · 2026</p>
-                        <p>A model for following open-ended instructions on real robots. In the team’s tests, it completed 55.1% of 312 distinct tasks without task-specific fine-tuning.</p>
-                        <ul class="resources" aria-label="WALL-OSS-1.0 resources">
-                            <li><a href="https://x2robot.com/blogs/wall-oss-1-en/">Technical release</a></li>
-                        </ul>
                     </div>
                 </article>
             </div>
