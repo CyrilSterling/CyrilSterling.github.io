@@ -1,741 +1,362 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<title>Boqiang Zhang</title>
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="keywords" content="Boqiang Zhang, 张博强, Multimodal Large Language Models, Tencent AI Lab"> 
-<meta name="description" content="Boqiang Zhang's Personal Homepage">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-    /* --- 全局样式 --- */
-    :root {
-        --primary-color: #1a1d23;
-        --secondary-color: #2563eb;
-        --secondary-hover: #1d4ed8;
-        --background-color: #fafbfc;
-        --text-color: #374151;
-        --light-text-color: #6b7280;
-        --card-bg-color: #ffffff;
-        --border-color: #e5e7eb;
-        --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-        --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
-        --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
-        --radius-sm: 6px;
-        --radius-md: 10px;
-        --radius-lg: 14px;
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    body {
-        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background: linear-gradient(180deg, #fafbfc 0%, #f3f4f6 100%);
-        color: var(--text-color);
-        line-height: 1.7;
-        margin: 0;
-        padding: 0;
-    }
-
-    .container {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 24px;
-    }
-
-    /* --- 链接和标题 --- */
-    a {
-        color: var(--secondary-color);
-        text-decoration: none;
-        transition: color 0.2s ease, opacity 0.2s ease;
-    }
-
-    a:hover {
-        color: var(--secondary-hover);
-        text-decoration: underline;
-    }
-
-    a:focus-visible {
-        outline: 2px solid var(--secondary-color);
-        outline-offset: 2px;
-    }
-
-    h1, h2, h3 {
-        color: var(--primary-color);
-        font-weight: 700;
-        margin-top: 0;
-        letter-spacing: -0.02em;
-    }
-
-    h1 {
-        font-size: 2.6em;
-        margin-bottom: 0.25em;
-        line-height: 1.2;
-    }
-
-    h2 {
-        font-size: 1.5em;
-        font-weight: 600;
-        border-bottom: none;
-        padding-bottom: 0;
-        margin-top: 56px;
-        margin-bottom: 24px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    h2::before {
-        content: '';
-        width: 4px;
-        height: 1.2em;
-        background: linear-gradient(180deg, var(--secondary-color), var(--secondary-hover));
-        border-radius: 2px;
-    }
-
-    h3 {
-        font-size: 1.15em;
-        color: var(--light-text-color);
-        font-weight: 500;
-        margin-bottom: 0.75em;
-    }
-
-    /* --- 导航栏 --- */
-    .navbar {
-        padding: 14px 0;
-        text-align: center;
-        background: rgba(255,255,255,0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-color);
-        margin-bottom: 48px;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-        box-shadow: var(--shadow-sm);
-    }
-
-    .navbar a {
-        margin: 0 18px;
-        font-size: 0.95em;
-        font-weight: 500;
-        color: var(--light-text-color);
-        text-decoration: none;
-        transition: color 0.2s ease;
-    }
-
-    .navbar a:hover,
-    .navbar a.active {
-        color: var(--secondary-color);
-        text-decoration: none;
-    }
-
-    /* --- 顶部个人信息 --- */
-    .hero-section {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 32px;
-        margin-bottom: 48px;
-        gap: 48px;
-        padding: 32px;
-        background: var(--card-bg-color);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-md);
-        border: 1px solid var(--border-color);
-    }
-
-    .hero-info {
-        flex: 3;
-    }
-
-    .hero-photo {
-        flex: 1;
-        max-width: 200px;
-        text-align: center;
-    }
-
-    .hero-photo img {
-        width: 100%;
-        height: auto;
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-lg);
-        border: 1px solid var(--border-color);
-    }
-
-    .hero-info .email {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.95em;
-        color: var(--light-text-color);
-    }
-
-    .social-links a {
-        margin-right: 12px;
-        display: inline-block;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .social-links a:hover {
-        transform: scale(1.08);
-        opacity: 0.85;
-        text-decoration: none;
-    }
-
-    /* --- 内容区块 --- */
-    section {
-        margin-bottom: 40px;
-    }
-
-    /* --- 出版物列表 --- */
-    .paper {
-        display: flex;
-        background: var(--card-bg-color);
-        border-radius: var(--radius-md);
-        margin-bottom: 20px;
-        padding: 20px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow-sm);
-        gap: 24px;
-    }
-
-    .paper:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
-        border-color: #d1d5db;
-    }
-
-    .paper .pimg {
-        flex-shrink: 0;
-    }
-
-    .paper .pimg img {
-        width: 180px;
-        height: auto;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border-color);
-    }
-    
-    .paper .pdetails {
-        flex-grow: 1;
-        min-width: 0;
-    }
-
-    .paper .ptitle {
-        font-size: 1.05em;
-        font-weight: 600;
-        color: var(--primary-color);
-        margin-bottom: 6px;
-        line-height: 1.4;
-    }
-
-    .paper .pauthors {
-        font-size: 0.95em;
-        margin-bottom: 6px;
-        color: var(--text-color);
-    }
-
-    .paper .pvenue {
-        display: inline-block;
-        font-size: 0.85em;
-        color: var(--light-text-color);
-        font-style: italic;
-        margin-bottom: 8px;
-        padding: 2px 8px;
-        background: #f3f4f6;
-        border-radius: 4px;
-    }
-    
-    .paper .plinks {
-        margin-top: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    
-    .paper .plinks a {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 14px;
-        font-size: 0.82em;
-        font-weight: 500;
-        border-radius: 6px;
-        transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-    
-    .paper .plinks .btn-icon {
-        width: 14px;
-        height: 14px;
-        flex-shrink: 0;
-    }
-    
-    .paper .plinks .btn-icon img,
-    .paper .plinks .btn-icon svg {
-        width: 14px;
-        height: 14px;
-        display: block;
-    }
-    
-    .paper .plinks a:hover {
-        text-decoration: none;
-        transform: translateY(-1px);
-    }
-    
-    .paper .plinks .link-paper {
-        background: #eff6ff;
-        color: #2563eb;
-    }
-    .paper .plinks .link-paper:hover {
-        background: #2563eb;
-        color: white;
-    }
-    
-    .paper .plinks .link-code {
-        background: #ecfdf5;
-        color: #059669;
-    }
-    .paper .plinks .link-code:hover {
-        background: #059669;
-        color: white;
-    }
-    
-    .paper .plinks .link-project {
-        background: #f5f3ff;
-        color: #7c3aed;
-    }
-    .paper .plinks .link-project:hover {
-        background: #7c3aed;
-        color: white;
-    }
-    
-    .paper .plinks .code-with-stars {
-        position: relative;
-        display: inline-flex;
-    }
-    
-    .paper .plinks .star-badge {
-        position: absolute;
-        top: 0;
-        left: 100%;
-        margin-left: 0;
-        z-index: 1;
-        display: inline-flex;
-        align-items: center;
-    }
-    
-    .paper .plinks .star-badge img {
-        height: 20px;
-        width: auto;
-        display: block;
-    }
-
-    /* --- 列表样式 (荣誉、服务) --- */
-    section ul:not(.experience-list) {
-        padding-left: 24px;
-        margin: 0;
-    }
-
-    section ul:not(.experience-list) li {
-        margin-bottom: 10px;
-        padding-left: 4px;
-    }
-
-    /* --- 工作经历 --- */
-    .experience-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-    
-    .experience-item {
-        display: flex;
-        align-items: center;
-        background: var(--card-bg-color);
-        padding: 24px;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border-color);
-        margin-bottom: 16px;
-        gap: 24px;
-        transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .experience-item:hover {
-        box-shadow: var(--shadow-md);
-        border-color: #d1d5db;
-    }
-
-    .experience-item img {
-        width: 72px;
-        height: 72px;
-        object-fit: contain;
-        flex-shrink: 0;
-    }
-
-    .experience-details {
-        font-size: 0.95em;
-    }
-
-    .experience-details .company {
-        font-weight: 600;
-        font-size: 1.05em;
-        color: var(--primary-color);
-        margin-bottom: 4px;
-    }
-
-    .experience-details .role, .experience-details .topic {
-        color: var(--light-text-color);
-        font-size: 0.95em;
-    }
-
-    /* --- 页脚 --- */
-    footer {
-        text-align: center;
-        padding: 40px 24px;
-        margin-top: 64px;
-        color: var(--light-text-color);
-        font-size: 0.9em;
-        border-top: 1px solid var(--border-color);
-    }
-
-    /* --- 响应式设计 --- */
-    @media (max-width: 768px) {
-        .container { padding: 16px; }
-        h1 { font-size: 2em; }
-        h2 { font-size: 1.35em; margin-top: 40px; }
-
-        .hero-section {
-            flex-direction: column-reverse;
-            text-align: center;
-            padding: 24px;
-        }
-
-        .hero-info {
-            text-align: center;
-        }
-
-        .navbar {
-            padding: 12px 0;
-        }
-
-        .navbar a {
-            margin: 0 8px;
-            font-size: 0.9em;
-        }
-
-        .paper {
-            flex-direction: column;
-            padding: 16px;
-        }
-        
-        .paper .pimg {
-            text-align: center;
-        }
-        
-        .paper .pimg img {
-            width: 100%;
-            max-width: 280px;
-            margin: 0 auto;
-            display: block;
-        }
-
-        .experience-item {
-            flex-direction: column;
-            text-align: center;
-            padding: 20px;
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Boqiang (Cyril) Zhang · 张博强 | Embodied Intelligence</title>
+    <meta name="description" content="Boqiang (Cyril) Zhang researches embodied intelligence, vision-language-action models, and world models. Explore his work on WALL-OSS, WALL-SS, Penguin-VL, and VideoLLaMA 3.">
+    <link rel="canonical" href="https://cyrilsterling.github.io/">
+    <meta name="theme-color" content="#f7f5ef">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://cyrilsterling.github.io/">
+    <meta property="og:title" content="Boqiang (Cyril) Zhang · 张博强">
+    <meta property="og:description" content="Research on embodied intelligence, vision-language-action models, and world models.">
+    <meta property="og:image" content="https://cyrilsterling.github.io/assets/imgs/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Boqiang (Cyril) Zhang · Research on embodied intelligence, with a portrait">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/imgs/portrait.webp" type="image/webp">
+    <link rel="stylesheet" href="css/home.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://cyrilsterling.github.io/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Boqiang Zhang",
+            "alternateName": ["Boqiang (Cyril) Zhang", "Cyril Zhang", "张博强"],
+            "url": "https://cyrilsterling.github.io/",
+            "image": "https://cyrilsterling.github.io/assets/imgs/portrait.webp",
+            "knowsAbout": ["Embodied intelligence", "Vision-language-action models", "World models"],
+            "sameAs": [
+                "https://github.com/CyrilSterling",
+                "https://scholar.google.com/citations?user=HE-PXScAAAAJ"
+            ]
         }
     }
-
-</style>
+    </script>
 </head>
-<body>
-<div class="container">
-    <header class="hero-section">
-        <div class="hero-info">
-            <h1>Boqiang Zhang 张博强</h1>
-            <h3>Senior Research Engineer at Tencent AI Lab</h3>
-            <p class="email">
-                Email: cyril@mail.ustc.edu.cn
-            </p>
-            <p class="social-links">
-                <a href="https://github.com/CyrilSterling" target="_blank" rel="noopener" title="GitHub"><img src="assets/logos/github_logo.png" height="35px"></a>
-                <a href="https://scholar.google.com/citations?user=HE-PXScAAAAJ&hl=zh-CN" target="_blank" rel="noopener" title="Google Scholar"><img src="assets/logos/google_logo.png" height="35px"></a>
-            </p>
-        </div>
-        <div class="hero-photo">
-            <img src="imgs/me.jpg" alt="Boqiang Zhang's photo"/>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="site-name" href="#top">Cyril Zhang</a>
+            <nav aria-label="Main navigation">
+                <a href="#research">Research</a>
+                <a href="#news">News</a>
+                <a href="#talks">Talks</a>
+                <a href="#publications">Publications</a>
+                <a href="#experience">Experience</a>
+            </nav>
         </div>
     </header>
 
-    <nav class="navbar">
-        <a href="#about">About Me</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#services">Services</a>
-        <a href="#honors">Honors</a>
-    </nav>
-
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                I hold a Master's degree from the University of Science and Technology of China (USTC), where I worked under the guidance of Prof. Hongtao Xie. I completed my Bachelor's degree at Northwestern Polytechnical University (NWPU).
-            </p>
-            <p>
-                My current research interests focus on <em>vision-language-action (VLA) models</em>, <em>vision language models (VLM)</em> and <em>unified understanding and generation</em>. Earlier in my career, I concentrated on scene text recognition and editing, exploring both self-supervised and semi-supervised learning approaches.
-            </p>
+    <main id="main" class="wrap" tabindex="-1">
+        <section class="hero" id="about" aria-labelledby="name">
+            <div class="hero-copy">
+                <p class="eyebrow">Embodied intelligence</p>
+                <h1 id="name">Boqiang (Cyril) Zhang <span lang="zh-Hans">张博强</span></h1>
+                <p class="hero-lede">How can robots follow instructions in unfamiliar environments?</p>
+                <p class="hero-detail">I work on vision-language-action models for robot control and world models that predict the effects of actions. My work on <a href="#wall-oss">WALL-OSS-1.0</a> and <a href="#wall-ss">WALL-SS</a> builds on image and video understanding research in <a href="#penguin-vl">Penguin-VL</a> and <a href="#videollama-3">VideoLLaMA 3</a>.</p>
+                <ul class="contact-links" aria-label="Contact and academic profiles">
+                    <li><a class="email" href="mailto:cyril@mail.ustc.edu.cn">cyril@mail.ustc.edu.cn</a></li>
+                    <li><a href="https://scholar.google.com/citations?user=HE-PXScAAAAJ">Google Scholar</a></li>
+                    <li><a href="https://github.com/CyrilSterling">GitHub</a></li>
+                </ul>
+            </div>
+            <img class="portrait" src="assets/imgs/portrait.webp" width="880" height="700" fetchpriority="high" alt="Boqiang Zhang by the water">
         </section>
 
-        <section id="publications">
-            <h2>Publications & Preprints</h2>
-            <div class="paper">   
-                <div class="pimg"><img src="assets/imgs/penguinvl.png" alt="Penguin-VL"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Penguin-VL: Exploring the Efficiency Limits of VLM with LLM-based Vision Encoders</div>
-                    <div class="pauthors"><b>Boqiang Zhang</b>, Lei Ke, Ruihan Yang, Qi Gao, Tianyuan Qu, Rossell Chen, Dong Yu, Leoweiliang</div>
-                    <div class="pvenue">ArXiv, 2026</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2603.06569" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://penguin-vl.github.io/" target="_blank" rel="noopener" class="link-project"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Project Page</a>
-                        <a href="https://github.com/tencent-ailab/Penguin-VL" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
-                    </div>
-                </div>
+        <section class="section" id="research" aria-labelledby="research-title">
+            <div class="section-heading">
+                <h2 id="research-title">Selected research</h2>
+                <a href="#publications">All publications <span aria-hidden="true">↓</span></a>
             </div>
-
-            <div class="paper">   
-                <div class="pimg"><img src="assets/imgs/n3dvlm.png" alt="N3D-VLM"></div>
-                <div class="pdetails">
-                    <div class="ptitle">N3D-VLM: Native 3D Grounding Enables Accurate Spatial Reasoning in Vision-Language Models</div>
-                    <div class="pauthors">Yuxin Wang, Lei Ke, <b>Boqiang Zhang</b>, Tianyuan Qu, Hanxun Yu, Zhenpeng Huang, Meng Yu, Dan Xu, Dong Yu</div>
-                    <div class="pvenue">ArXiv, 2026</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2512.16561" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://n3d-vlm.github.io/" target="_blank" rel="noopener" class="link-project"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Project Page</a>
-                        <a href="https://github.com/W-Ted/N3D-VLM" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+            <div class="project-grid">
+                <article class="project project-primary" id="wall-oss">
+                    <div class="project-visual">
+                        <img src="assets/imgs/wall-oss-preview.webp" width="840" height="473" loading="lazy" decoding="async" alt="Real-robot manipulation demonstrations from the WALL-OSS-1.0 technical release">
                     </div>
-                </div>
-            </div>
-            
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/videollama3.png" alt="VideoLLaMA 3"></div>
-                <div class="pdetails">
-                    <div class="ptitle">VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding</div>
-                    <div class="pauthors"><b>Boqiang Zhang</b>, Kehan Li, Zesen Cheng, Zhiqiang Hu, Yuqian Yuan, Guanzheng Chen, Sicong Leng, Yuming Jiang, Hang Zhang, Xin Li, Peng Jin, Wenqi Zhang, Fan Wang, Lidong Bing, Deli Zhao</div>
-                    <div class="pvenue">ArXiv, 2025</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2501.13106" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/DAMO-NLP-SG/VideoLLaMA3" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+                    <div class="project-body">
+                        <p class="eyebrow">Robot foundation model</p>
+                        <h3>WALL-OSS-1.0</h3>
+                        <p class="credit">Core contributor · X Square Robot</p>
+                        <p>A pretrained vision-language-action model that follows open-ended instructions and controls robots in real time without task-specific fine-tuning.</p>
+                        <p class="result"><strong>55.1%</strong> zero-shot success across 312 unique tasks in the team’s real-robot evaluation.</p>
+                        <ul class="resources" aria-label="WALL-OSS-1.0 resources">
+                            <li><a href="https://x2robot.com/blogs/wall-oss-1-en/">Technical release</a></li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-
-            <div class="paper">   
-                <div class="pimg"><img src="assets/imgs/mmr1.png" alt="MMR1"></div>
-                <div class="pdetails">
-                    <div class="ptitle">MMR1: Enhancing Multimodal Reasoning with Variance-Aware Sampling and Open Resources</div>
-                    <div class="pauthors">Sicong Leng, Jing Wang, Jiaxi Li, Hao Zhang, Zhiqiang Hu, <b>Boqiang Zhang</b>, Hang Zhang, Yuming Jiang, Xin Li, Deli Zhao, Fan Wang, Yu Rong, Aixin Sun, Shijian Lu</div>
-                    <div class="pvenue">CVPR, 2026</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2509.21268" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/LengSicong/MMR1" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+                </article>
+                <article class="project project-primary" id="wall-ss">
+                    <div class="project-visual">
+                        <img src="assets/imgs/wall-ss-preview.webp" width="840" height="473" loading="lazy" decoding="async" alt="WALL-SS architecture and simulated robot rollouts from the paper">
                     </div>
-                </div>
-            </div>
-
-            <div class="paper">   
-                <div class="pimg"><img src="assets/imgs/videorefer.png" alt="VideoRefer"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Videorefer suite: Advancing spatial-temporal object understanding with video llm</div>
-                    <div class="pauthors">Yuqian Yuan, Hang Zhang, Wentong Li, Zesen Cheng, <b>Boqiang Zhang</b>, Long Li, Xin Li, Deli Zhao, Wenqiao Zhang, Yueting Zhuang, Jianke Zhu, Lidong Bing</div>
-                    <div class="pvenue">CVPR, 2025</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2501.00599" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://damo-nlp-sg.github.io/VideoRefer/" target="_blank" rel="noopener" class="link-project"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>Project Page</a>
-                        <a href="https://github.com/DAMO-NLP-SG/VideoRefer" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+                    <div class="project-body">
+                        <p class="eyebrow">World model</p>
+                        <h3>WALL-SS</h3>
+                        <p class="credit">Core contributor · X Square Robot</p>
+                        <p>A next-scale autoregressive world model that predicts how a scene evolves under a sequence of robot actions, enabling long-horizon simulation.</p>
+                        <ul class="resources" aria-label="WALL-SS resources">
+                            <li><a href="https://arxiv.org/abs/2608.26239">Paper</a></li>
+                            <li><a href="https://arxiv.org/pdf/2608.26239#page=23">Contributor credits</a></li>
+                            <li><a href="https://x2robot.com/en/pages/ss">Project</a></li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-            
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/textgen.png" alt="TextGen"></div>
-                <div class="pdetails">
-                    <div class="ptitle">How Control Information Influences Multilingual Text Image Generation and Editing?</div>
-                    <div class="pauthors"><b>Boqiang Zhang</b>, Zuan Gao, Yadong Qu, Hongtao Xie*</div>
-                    <div class="pvenue">NeurIPS, 2024</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2407.11502" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/CyrilSterling/TextGen" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+                </article>
+                <article class="project" id="penguin-vl">
+                    <div class="project-visual">
+                        <img src="assets/imgs/penguinvl-preview.webp" width="478" height="500" loading="lazy" decoding="async" alt="Penguin-VL diagram showing the LLM-initialized vision encoder and multimodal pipeline">
                     </div>
-                </div>
-            </div>
-            
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/cvpr2024.png" alt="CVPR 2024 paper"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Choose What You Need: Disentangled Representation Learning for Scene Text Recognition Removal and Editing</div>
-                    <div class="pauthors"><b>Boqiang Zhang</b>, Hongtao Xie*, Zuan Gao, Yuxin Wang</div>
-                    <div class="pvenue">CVPR, 2024</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2405.04377" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
+                    <div class="project-body">
+                        <p class="eyebrow">Efficient vision-language models</p>
+                        <h3>Penguin-VL</h3>
+                        <p class="credit">First author and core contributor · 2026</p>
+                        <p>Uses language-model weights to initialize a vision encoder for compact 2B and 8B models that understand images and video.</p>
+                        <ul class="resources" aria-label="Penguin-VL resources">
+                            <li><a href="https://arxiv.org/abs/2603.06569">Paper</a></li>
+                            <li><a href="https://penguin-vl.github.io/">Project</a></li>
+                            <li><a href="https://github.com/tencent-ailab/Penguin-VL">Code</a></li>
+                            <li><a href="https://huggingface.co/tencent/Penguin-VL-2B" aria-label="Penguin-VL 2B model">2B</a></li>
+                            <li><a href="https://huggingface.co/tencent/Penguin-VL-8B" aria-label="Penguin-VL 8B model">8B</a></li>
+                            <li><a href="https://huggingface.co/datasets/tencent/Penguin-Recap-I">Image data</a></li>
+                            <li><a href="https://huggingface.co/datasets/tencent/Penguin-Recap-V">Video data</a></li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/lpv.png" alt="LPV paper"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Linguistic more: Taking a further step toward efficient and accurate scene text recognition</div>
-                    <div class="pauthors"><b>Boqiang Zhang</b>, Hongtao Xie*, Yuxin Wang, Jianjun Xu, Yongdong Zhang</div>
-                    <div class="pvenue">IJCAI, 2023</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2305.05140" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/CyrilSterling/LPV" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+                </article>
+                <article class="project" id="videollama-3">
+                    <div class="project-visual">
+                        <img src="assets/imgs/videollama3-preview.webp" width="657" height="500" loading="lazy" decoding="async" alt="VideoLLaMA 3 diagram for processing images at variable resolutions and selecting video tokens">
                     </div>
-                </div>
-            </div>
-            
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/clipstr.png" alt="CLIPSTR paper"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Symmetrical linguistic feature distillation with clip for scene text recognition</div>
-                    <div class="pauthors">Zixiao Wang, Hongtao Xie*, Yuxin Wang, Jianjun Xu, <b>Boqiang Zhang</b>, Yongdong Zhang</div>
-                    <div class="pvenue">ACM MM, 2023</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2310.04999" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/wzx99/CLIPOCR" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
+                    <div class="project-body">
+                        <p class="eyebrow">Image and video understanding</p>
+                        <h3>VideoLLaMA 3</h3>
+                        <p class="credit">Co-first author · 2025</p>
+                        <p>Builds on high-quality image-text training to improve both image and video understanding, with variable-resolution vision encoding and fewer redundant video tokens.</p>
+                        <ul class="resources" aria-label="VideoLLaMA 3 resources">
+                            <li><a href="https://arxiv.org/abs/2501.13106">Paper</a></li>
+                            <li><a href="https://github.com/DAMO-NLP-SG/VideoLLaMA3">Code</a></li>
+                            <li><a href="https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-2B" aria-label="VideoLLaMA 3 2B model">2B</a></li>
+                            <li><a href="https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-7B" aria-label="VideoLLaMA 3 7B model">7B</a></li>
+                            <li><a href="https://huggingface.co/datasets/DAMO-NLP-SG/VL3-Syn7M">VL3-Syn7M dataset</a></li>
+                        </ul>
                     </div>
-                </div>
+                </article>
             </div>
-
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/ssm.png" alt="SSM paper"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Self-Supervised Pre-training with Symmetric Superimposition Modeling for Scene Text Recognition</div>
-                    <div class="pauthors">Zuan Gao, Yuxin Wang*, Yadong Qu, <b>Boqiang Zhang</b>, Zixiao Wang, Jianjun Xu, Hongtao Xie</div>
-                    <div class="pvenue">IJCAI, 2024</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2405.05841" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/FaltingsA/SSM" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="paper">
-                <div class="pimg"><img src="assets/imgs/i2cl.png" alt="I2CL paper"></div>
-                <div class="pdetails">
-                    <div class="ptitle">Focus on the Whole Character: Discriminative Character Modeling for Scene Text Recognition</div>
-                    <div class="pauthors">Bangbang Zhou, Yadong Qu, Zixiao Wang, Zicheng Li, <b>Boqiang Zhang</b>, Hongtao Xie*</div>
-                    <div class="pvenue">IJCAI, 2024</div>
-                    <div class="plinks">
-                        <a href="https://arxiv.org/abs/2407.05562" target="_blank" rel="noopener" class="link-paper"><span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>Paper</a>
-                        <a href="https://github.com/bang123-box/CFE" target="_blank" rel="noopener" class="link-code"><span class="btn-icon"><img src="assets/logos/github_logo.png" alt="GitHub"></span>Code</a>
-                    </div>
-                </div>
-            </div>
-
         </section>
 
-        <section id="experience">
-            <h2>Working Experience</h2>
-            <ul class="experience-list">
-                <li class="experience-item">
-                    <img src="imgs/tencent_ailab.png" alt="Tencent AI Lab Logo">
-                    <div class="experience-details">
-                        <div class="company">Tencent AI Lab | ShenZhen | Jul. 2025 - Present</div>
-                        <div class="role">Senior Research Engineer</div>
-                        <div class="topic">Topic: Multi-modal Large Language Model, Image/Video Understanding and Generation</div>
+        <div class="activity-grid">
+            <section class="section" id="news" aria-labelledby="news-title">
+                <h2 id="news-title">News</h2>
+                <ul class="news-list">
+                    <li><time datetime="2026-11-23">Nov 23, 2026</time><p>X Square Robot announced <a href="#wall-oss">WALL-OSS-1.0</a>.</p></li>
+                    <li><time datetime="2026-08-26">Aug 26, 2026</time><p>We posted the <a href="#wall-ss">WALL-SS</a> preprint.</p></li>
+                    <li><time datetime="2026-06-18">Jun 18, 2026</time><p><a href="#stream3d-vlm">Stream3D-VLM</a> was accepted to ECCV 2026.</p></li>
+                </ul>
+            </section>
+            <section class="section" id="talks" aria-labelledby="talks-title">
+                <h2 id="talks-title">Talks</h2>
+                <article class="talk">
+                    <p class="eyebrow">Lightning talk · <time datetime="2026-11-10">Nov 10, 2026</time> · Austin, TX</p>
+                    <h3>WALL-OSS: From Action-Ready Pretraining to Native Unified Embodied Intelligence</h3>
+                    <p>Junfan × GenRobot × Saturday Robotics Research Night, a side event during CoRL 2026.</p>
+                    <a href="https://luma.com/x0kxyiv2">Event program</a>
+                </article>
+            </section>
+        </div>
+
+        <section class="section" id="publications" aria-labelledby="publications-title">
+            <div class="section-heading">
+                <h2 id="publications-title">Publications &amp; preprints</h2>
+                <a href="https://scholar.google.com/citations?user=HE-PXScAAAAJ">Google Scholar</a>
+            </div>
+            <ul class="publication-list">
+                <li>
+                    <p class="publication-venue">AAAI 2027 · Accepted</p>
+                    <div>
+                        <h3>N3D-VLM: Native 3D Grounding Enables Accurate Spatial Reasoning in Vision-Language Models</h3>
+                        <p>Yuxin Wang, Lei Ke, <strong>Boqiang Zhang</strong>, Tianyuan Qu, Hanxun Yu, Zhenpeng Huang, Meng Yu, Dong Yu, Dan Xu</p>
+                        <ul class="resources" aria-label="N3D-VLM resources">
+                            <li><a href="https://arxiv.org/abs/2512.16561">Preprint</a></li>
+                            <li><a href="https://n3d-vlm.github.io/">Project</a></li>
+                            <li><a href="https://github.com/W-Ted/N3D-VLM">Code</a></li>
+                        </ul>
                     </div>
                 </li>
-                <li class="experience-item">
-                    <img src="imgs/damo.png" alt="Alibaba DAMO Academy Logo">
-                    <div class="experience-details">
-                        <div class="company">Alibaba DAMO Academy | Hangzhou | Jun. 2024 - Jul. 2025</div>
-                        <div class="role">Research Intern</div>
-                        <div class="topic">Topic: Multi-modal Large Language Model, Image/Video Understanding, Embodied AI</div>
-                        <div>Mentor: <a href="https://lixin4ever.github.io/" target="_blank" rel="noopener">Xin Li</a>, <a href="https://lidongbing.github.io/" target="_blank" rel="noopener">Lidong Bing</a></div>
+                <li>
+                    <p class="publication-venue">arXiv 2026</p>
+                    <div>
+                        <h3><a href="#wall-ss">WALL-SS: Scaling Long-horizon World Models via Next-Scale Autoregression</a></h3>
+                        <p>X Square Robot Team · Core contributor (credited as Cyril Zhang)</p>
+                    </div>
+                </li>
+                <li id="stream3d-vlm">
+                    <p class="publication-venue">ECCV 2026</p>
+                    <div>
+                        <h3>Stream3D-VLM: Online 3D Spatial Understanding with Incremental Geometry Priors</h3>
+                        <p>Hanxun Yu, Xuan Qu, Lei Ke, <strong>Boqiang Zhang</strong>, Yuxin Wang, Jianke Zhu, Dong Yu</p>
+                        <ul class="resources" aria-label="Stream3D-VLM resources">
+                            <li><a href="https://arxiv.org/abs/2606.06891">Paper</a></li>
+                            <li><a href="https://stream3d-vlm.github.io/">Project</a></li>
+                            <li><a href="https://github.com/hanxunyu/Stream3D-VLM">Code</a></li>
+                            <li><a href="https://huggingface.co/JonnyYu828/Stream3D-VLM-4B">Model</a></li>
+                            <li><a href="https://huggingface.co/datasets/JonnyYu828/Stream3D-1M-Dataset">Dataset</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">CVPR 2026</p>
+                    <div>
+                        <h3>MMR1: Enhancing Multimodal Reasoning with Variance-Aware Sampling and Open Resources</h3>
+                        <p>Sicong Leng, Jing Wang, Jiaxi Li, Hao Zhang, Zhiqiang Hu, <strong>Boqiang Zhang</strong>, Hang Zhang, Yuming Jiang, Xin Li, Deli Zhao, Fan Wang, Yu Rong, Aixin Sun, Shijian Lu</p>
+                        <ul class="resources" aria-label="MMR1 resources">
+                            <li><a href="https://arxiv.org/abs/2509.21268">Paper</a></li>
+                            <li><a href="https://github.com/LengSicong/MMR1">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">arXiv 2026</p>
+                    <div>
+                        <h3><a href="#penguin-vl">Penguin-VL: Exploring the Efficiency Limits of VLM with LLM-based Vision Encoders</a></h3>
+                        <p><strong>Boqiang Zhang</strong>, Lei Ke, Ruihan Yang, Qi Gao, Tianyuan Qu, Rossell Chen, Dong Yu, Leoweiliang</p>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">CVPR 2025</p>
+                    <div>
+                        <h3>VideoRefer Suite: Advancing Spatial-Temporal Object Understanding with Video LLM</h3>
+                        <p>Yuqian Yuan, Hang Zhang, Wentong Li, Zesen Cheng, <strong>Boqiang Zhang</strong>, Long Li, Xin Li, Deli Zhao, Wenqiao Zhang, Yueting Zhuang, Jianke Zhu, Lidong Bing</p>
+                        <ul class="resources" aria-label="VideoRefer Suite resources">
+                            <li><a href="https://arxiv.org/abs/2501.00599">Paper</a></li>
+                            <li><a href="https://github.com/alibaba-damo-academy/PixelRefer/tree/main/VideoRefer">Code</a></li>
+                            <li><a href="https://huggingface.co/datasets/DAMO-NLP-SG/VideoRefer-700K">Dataset</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">arXiv 2025</p>
+                    <div>
+                        <h3><a href="#videollama-3">VideoLLaMA 3: Frontier Multimodal Foundation Models for Image and Video Understanding</a></h3>
+                        <p><strong>Boqiang Zhang</strong>, Kehan Li, Zesen Cheng, Zhiqiang Hu, Yuqian Yuan, Guanzheng Chen, Sicong Leng, Yuming Jiang, Hang Zhang, Xin Li, Peng Jin, Wenqi Zhang, Fan Wang, Lidong Bing, Deli Zhao</p>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">NeurIPS 2024</p>
+                    <div>
+                        <h3>How Control Information Influences Multilingual Text Image Generation and Editing?</h3>
+                        <p><strong>Boqiang Zhang</strong>, Zuan Gao, Yadong Qu, Hongtao Xie</p>
+                        <ul class="resources" aria-label="TextGen resources">
+                            <li><a href="https://arxiv.org/abs/2407.11502">Paper</a></li>
+                            <li><a href="https://github.com/CyrilSterling/TextGen">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">CVPR 2024</p>
+                    <div>
+                        <h3>Choose What You Need: Disentangled Representation Learning for Scene Text Recognition, Removal and Editing</h3>
+                        <p><strong>Boqiang Zhang</strong>, Hongtao Xie, Zuan Gao, Yuxin Wang</p>
+                        <ul class="resources" aria-label="Choose What You Need resources">
+                            <li><a href="https://arxiv.org/abs/2405.04377">Paper</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">IJCAI 2024</p>
+                    <div>
+                        <h3>Self-Supervised Pre-training with Symmetric Superimposition Modeling for Scene Text Recognition</h3>
+                        <p>Zuan Gao, Yuxin Wang, Yadong Qu, <strong>Boqiang Zhang</strong>, Zixiao Wang, Jianjun Xu, Hongtao Xie</p>
+                        <ul class="resources" aria-label="Symmetric Superimposition Modeling resources">
+                            <li><a href="https://arxiv.org/abs/2405.05841">Paper</a></li>
+                            <li><a href="https://github.com/FaltingsA/SSM">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">IJCAI 2024</p>
+                    <div>
+                        <h3>Focus on the Whole Character: Discriminative Character Modeling for Scene Text Recognition</h3>
+                        <p>Bangbang Zhou, Yadong Qu, Zixiao Wang, Zicheng Li, <strong>Boqiang Zhang</strong>, Hongtao Xie</p>
+                        <ul class="resources" aria-label="Focus on the Whole Character resources">
+                            <li><a href="https://arxiv.org/abs/2407.05562">Paper</a></li>
+                            <li><a href="https://github.com/bang123-box/CFE">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">IJCAI 2023</p>
+                    <div>
+                        <h3>Linguistic More: Taking a Further Step toward Efficient and Accurate Scene Text Recognition</h3>
+                        <p><strong>Boqiang Zhang</strong>, Hongtao Xie, Yuxin Wang, Jianjun Xu, Yongdong Zhang</p>
+                        <ul class="resources" aria-label="Linguistic More resources">
+                            <li><a href="https://arxiv.org/abs/2305.05140">Paper</a></li>
+                            <li><a href="https://github.com/CyrilSterling/LPV">Code</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="publication-venue">ACM MM 2023</p>
+                    <div>
+                        <h3>Symmetrical Linguistic Feature Distillation with CLIP for Scene Text Recognition</h3>
+                        <p>Zixiao Wang, Hongtao Xie, Yuxin Wang, Jianjun Xu, <strong>Boqiang Zhang</strong>, Yongdong Zhang</p>
+                        <ul class="resources" aria-label="Symmetrical Linguistic Feature Distillation resources">
+                            <li><a href="https://arxiv.org/abs/2310.04999">Paper</a></li>
+                            <li><a href="https://github.com/wzx99/CLIPOCR">Code</a></li>
+                        </ul>
                     </div>
                 </li>
             </ul>
         </section>
 
-        <section id="services">
-            <h2>Services</h2>
-            <ul>
-                <li>Conference Reviewer: NeurIPS, ACM MM, ICLR, ICML, TMM</li>
-            </ul>
-        </section>
-
-        <section id="honors">
-            <h2>Honors</h2>
-            <ul>
-                <li>Outstanding Graduate of USTC and Province Anhui, 2025</li>
-                <li>HuaWei Scholarship, 2023</li>
-                <li>Outstanding Graduate of NWPU, 2022 (top 5%)</li>
-                <li>National Scholarship, 2024, 2021, 2020, 2019</li>
-                <li>Outstanding Student of NWPU, 2020 (top 1%)</li>
-            </ul>
-        </section>
-        <section id="visitor-map" style="text-align:center; margin-top:56px;">
-            <h2>Visitor Map</h2>
-            <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=zvln3ZQy9nGXV4vaFsCetCmWHxVw4f7B71_b6IU0Syg&amp;cl=ffffff&amp;w=a"></script>
-            <noscript>
-                <a href="https://mapmyvisitors.com/web/1c8ib" title="Visit tracker">
-                    <img src="https://mapmyvisitors.com/map.png?d=zvln3ZQy9nGXV4vaFsCetCmWHxVw4f7B71_b6IU0Syg&amp;cl=ffffff" alt="Visitor locations on a world map" style="max-width:100%; height:auto;">
-                </a>
-            </noscript>
-        </section>
+        <div class="background-grid">
+            <section class="section" id="experience" aria-labelledby="experience-title">
+                <h2 id="experience-title">Experience</h2>
+                <div class="entry">
+                    <h3>Tencent AI Lab</h3>
+                    <p class="entry-meta">Senior Research Engineer · Shenzhen · Started Jul 2025</p>
+                    <p>Multimodal large language models and image and video understanding and generation.</p>
+                </div>
+                <div class="entry">
+                    <h3>Alibaba DAMO Academy</h3>
+                    <p class="entry-meta">Research Intern · Hangzhou · Jun 2024–Jul 2025</p>
+                    <p>Multimodal large language models, image and video understanding, and embodied AI. Mentors: <a href="https://lixin4ever.github.io/">Xin Li</a> and <a href="https://lidongbing.github.io/">Lidong Bing</a>.</p>
+                </div>
+            </section>
+            <section class="section" id="education" aria-labelledby="education-title">
+                <h2 id="education-title">Education</h2>
+                <div class="entry">
+                    <h3>University of Science and Technology of China</h3>
+                    <p>Master’s degree · Advised by Prof. Hongtao Xie</p>
+                </div>
+                <div class="entry">
+                    <h3>Northwestern Polytechnical University</h3>
+                    <p>Bachelor’s degree</p>
+                </div>
+            </section>
+            <section class="section" id="services" aria-labelledby="services-title">
+                <h2 id="services-title">Academic service</h2>
+                <p>Reviewer for NeurIPS, ACM Multimedia, ICLR, ICML, and IEEE Transactions on Multimedia.</p>
+            </section>
+            <section class="section" id="honors" aria-labelledby="honors-title">
+                <h2 id="honors-title">Honors</h2>
+                <ul class="honors">
+                    <li>Outstanding Graduate of USTC and Anhui Province, 2025</li>
+                    <li>Huawei Scholarship, 2023</li>
+                    <li>Outstanding Graduate of NWPU, 2022 (top 5%)</li>
+                    <li>National Scholarship, 2024, 2021, 2020, 2019</li>
+                    <li>Outstanding Student of NWPU, 2020 (top 1%)</li>
+                </ul>
+            </section>
+        </div>
     </main>
 
-    <footer>
-        &copy; Boqiang Zhang | Last updated: Mar 2026
+    <footer class="site-footer wrap">
+        <p>© Boqiang Zhang</p>
+        <a id="visitor-map" href="https://mapmyvisitors.com/web/1c8ib">Visitor map</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
-
-</div>
-<script>
-(function() {
-    var sections = ['about', 'publications', 'experience', 'services', 'honors'];
-    var navLinks = document.querySelectorAll('.navbar a');
-    
-    function updateActive() {
-        var scrollY = window.scrollY || window.pageYOffset;
-        var activeId = null;
-        for (var i = sections.length - 1; i >= 0; i--) {
-            var el = document.getElementById(sections[i]);
-            if (el && el.offsetTop - 120 <= scrollY) {
-                activeId = sections[i];
-                break;
-            }
-        }
-        navLinks.forEach(function(link) {
-            link.classList.toggle('active', link.getAttribute('href') === '#' + activeId);
-        });
-    }
-    window.addEventListener('scroll', updateActive);
-    window.addEventListener('load', updateActive);
-})();
-
-// GitHub star count for Code links (shields.io image - works everywhere, no CORS, first 5 only)
-(function() {
-    var count = 0;
-    document.querySelectorAll('.link-code').forEach(function(link) {
-        var m = link.href.match(/github\.com\/([^\/]+\/[^\/]+?)(?:\/|$)/);
-        if (!m || count >= 5) return;
-        count++;
-        var repo = m[1];
-        var wrapper = document.createElement('span');
-        wrapper.className = 'code-with-stars';
-        link.parentNode.insertBefore(wrapper, link);
-        wrapper.appendChild(link);
-        var badge = document.createElement('span');
-        badge.className = 'star-badge';
-        badge.title = 'GitHub stars';
-        badge.innerHTML = '<img src="https://img.shields.io/github/stars/' + repo + '?style=flat-square" alt="stars">';
-        wrapper.appendChild(badge);
-    });
-})();
-</script>
 </body>
 </html>
